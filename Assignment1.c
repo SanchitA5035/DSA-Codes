@@ -4,7 +4,6 @@
 int stack[MAX];
 int top = -1;
 
-// Return Book (Push)
 void push(int book) {
     if (top == MAX - 1) {
         printf("Stack Overflow! Cannot return more books.\n");
@@ -15,7 +14,6 @@ void push(int book) {
     }
 }
 
-// Arrange Book (Pop)
 void pop() {
     if (top == -1) {
         printf("Stack Underflow! No books to arrange.\n");
@@ -25,7 +23,6 @@ void pop() {
     }
 }
 
-// Top Book (Peek)
 void peek() {
     if (top == -1) {
         printf("No books in the stack.\n");
@@ -34,7 +31,6 @@ void peek() {
     }
 }
 
-// Display Stack
 void display() {
     if (top == -1) {
         printf("Stack is empty.\n");
