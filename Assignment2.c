@@ -6,7 +6,6 @@ int queue[MAX];
 int front = -1;
 int rear = -1;
 
-// Enqueue
 void enqueue(int customer) {
     if (rear == MAX - 1) {
         printf("Queue Overflow! Counter is full.\n");
@@ -21,7 +20,6 @@ void enqueue(int customer) {
     }
 }
 
-// Dequeue
 void dequeue() {
     if (front == -1 || front > rear) {
         printf("Queue Underflow! No customers waiting.\n");
@@ -36,7 +34,6 @@ void dequeue() {
     }
 }
 
-// Display
 void display() {
     if (front == -1) {
         printf("Queue is empty.\n");
