@@ -3,14 +3,13 @@
 
 #define MAX 100
 
-// Structure of BST node
 struct Node {
     int employeeID;
     struct Node *left;
     struct Node *right;
 };
 
-// Create a new node
+
 struct Node* createNode(int id) {
     struct Node *newNode;
 
@@ -23,7 +22,6 @@ struct Node* createNode(int id) {
     return newNode;
 }
 
-// Insert into BST
 struct Node* insert(struct Node *root, int id) {
 
     if (root == NULL) {
@@ -40,7 +38,6 @@ struct Node* insert(struct Node *root, int id) {
     return root;
 }
 
-// Level-wise traversal
 void levelOrder(struct Node *root) {
     struct Node *queue[MAX];
     int front = 0;
@@ -70,7 +67,6 @@ void levelOrder(struct Node *root) {
     printf("\n");
 }
 
-// Find height of BST
 int height(struct Node *root) {
 
     if (root == NULL) {
@@ -88,7 +84,6 @@ int height(struct Node *root) {
     }
 }
 
-// Print leaf nodes
 void printLeafNodes(struct Node *root) {
 
     if (root == NULL) {
@@ -114,7 +109,6 @@ int main() {
 
     printf("--- Employee Database Analysis ---\n");
 
-    // Create original BST
     printf("Enter number of employees: ");
     scanf("%d", &n);
 
@@ -125,11 +119,9 @@ int main() {
         root = insert(root, id);
     }
 
-    // Display original BST
     printf("\nOriginal BST (Level-wise): ");
     levelOrder(root);
 
-    // Create new tree by inserting a new employee
     newRoot = root;
 
     printf("\nEnter new Employee ID to insert: ");
@@ -137,14 +129,11 @@ int main() {
 
     newRoot = insert(newRoot, newID);
 
-    // Display new BST
     printf("\nNew BST (Level-wise): ");
     levelOrder(newRoot);
 
-    // Height
     printf("\nHeight of BST: %d\n", height(newRoot));
 
-    // Leaf nodes
     printf("Leaf Nodes (Employees with no subordinate records): ");
     printLeafNodes(newRoot);
 
