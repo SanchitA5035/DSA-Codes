@@ -3,14 +3,12 @@
 
 #define MAX 100
 
-// Structure of a BST node
 struct Node {
     int rollNo;
     struct Node *left;
     struct Node *right;
 };
 
-// Create a new node
 struct Node* createNode(int rollNo) {
     struct Node *newNode;
 
@@ -23,7 +21,6 @@ struct Node* createNode(int rollNo) {
     return newNode;
 }
 
-// Insert into BST
 struct Node* insert(struct Node *root, int rollNo) {
 
     if (root == NULL) {
@@ -40,7 +37,6 @@ struct Node* insert(struct Node *root, int rollNo) {
     return root;
 }
 
-// Non-recursive Inorder Traversal
 void inorder(struct Node *root) {
     struct Node *stack[MAX];
     int top = -1;
@@ -48,22 +44,18 @@ void inorder(struct Node *root) {
 
     while (current != NULL || top != -1) {
 
-        // Go to the leftmost node
         while (current != NULL) {
             stack[++top] = current;
             current = current->left;
         }
 
-        // Process the node
         current = stack[top--];
         printf("%d ", current->rollNo);
 
-        // Move to right subtree
         current = current->right;
     }
 }
 
-// Non-recursive Preorder Traversal
 void preorder(struct Node *root) {
     struct Node *stack[MAX];
     int top = -1;
@@ -80,12 +72,10 @@ void preorder(struct Node *root) {
 
         printf("%d ", current->rollNo);
 
-        // Push right child first
         if (current->right != NULL) {
             stack[++top] = current->right;
         }
 
-        // Push left child second
         if (current->left != NULL) {
             stack[++top] = current->left;
         }
