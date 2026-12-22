@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-// Structure for a node
 struct Node {
     int bookID;
     struct Node *next;
@@ -9,7 +8,6 @@ struct Node {
 
 struct Node *head = NULL;
 
-// Insert at beginning
 void insertBeginning(int id) {
     struct Node *newNode;
 
@@ -22,7 +20,6 @@ void insertBeginning(int id) {
     printf("Book %d inserted at beginning.\n", id);
 }
 
-// Insert at end
 void insertEnd(int id) {
     struct Node *newNode;
     struct Node *temp;
@@ -47,7 +44,6 @@ void insertEnd(int id) {
     printf("Book %d inserted at end.\n", id);
 }
 
-// Delete from beginning
 void deleteBeginning() {
     struct Node *temp;
 
@@ -62,7 +58,6 @@ void deleteBeginning() {
     }
 }
 
-// Display
 void display() {
     struct Node *temp;
 
