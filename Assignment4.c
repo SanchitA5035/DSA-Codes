@@ -1,14 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-// Structure of a tree node
 struct Node {
     int bookID;
     struct Node *left;
     struct Node *right;
 };
 
-// Create a new node
 struct Node* createNode(int id) {
     struct Node* newNode;
 
@@ -21,7 +19,6 @@ struct Node* createNode(int id) {
     return newNode;
 }
 
-// Insert a book into the Binary Search Tree
 struct Node* insert(struct Node* root, int id) {
 
     if (root == NULL) {
@@ -38,7 +35,6 @@ struct Node* insert(struct Node* root, int id) {
     return root;
 }
 
-// Inorder Traversal
 void inorder(struct Node* root) {
 
     if (root != NULL) {
@@ -48,7 +44,6 @@ void inorder(struct Node* root) {
     }
 }
 
-// Preorder Traversal
 void preorder(struct Node* root) {
 
     if (root != NULL) {
@@ -58,7 +53,6 @@ void preorder(struct Node* root) {
     }
 }
 
-// Postorder Traversal
 void postorder(struct Node* root) {
 
     if (root != NULL) {
