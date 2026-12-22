@@ -6,7 +6,7 @@ int top = -1;
 
 void push(int book) {
     if (top == MAX - 1) {
-        printf("Stack Overflow! Cannot return more books.\n");
+        printf("Stack Overflow! Cannot return more books.\n"); 
     } else {
         top++;
         stack[top] = book;
